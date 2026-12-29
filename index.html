@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chave Dicotômica Botânica</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Chave Dicotômica</h1>
+      <p class="subtitulo">Identificação botânica interativa</p>
+    </header>
+
+    <main id="app">
+      <!-- Tela 1: Lista de chaves -->
+      <div id="tela-selecao" class="tela ativa">
+        <h2>Minhas Chaves</h2>
+        <div id="lista-chaves" class="lista-chaves"></div>
+        <div class="acoes-selecao">
+          <button id="btn-nova-chave" class="btn-principal">+ Criar nova chave</button>
+          <button id="btn-exportar-todas" class="btn-secundario">Exportar</button>
+          <label class="btn-secundario btn-importar-label">
+            Importar
+            <input type="file" id="input-importar" accept=".json" hidden>
+          </label>
+        </div>
+      </div>
+
+      <!-- Tela 2: Editor de chave -->
+      <div id="tela-editor" class="tela">
+        <div class="editor-header-bar">
+            <h2>Editor de Chave</h2>
+            <button id="btn-cancelar-editor" class="btn-secundario" style="padding: 6px 12px; font-size: 0.8rem;">Voltar</button>
+        </div>
+        
+        <!-- Abas do editor SEM EMOJIS e com nomes limpos -->
+        <div class="editor-tabs">
+            <button class="tab-btn active" data-target="tab-metadados">Dados Gerais</button>
+            <button class="tab-btn" data-target="tab-fluxograma">Chaves</button>
+        </div>
+
+        <!-- Conteúdo: Metadados -->
+        <div id="tab-metadados" class="tab-content active">
+            <div class="editor-metadados">
+                <label>Nome da Chave (Obrigatório): <input type="text" id="input-nome-chave" placeholder="Ex: Flora das Cangas - Leucobryaceae"></label>
+                <label>Autor / Referência (Opcional): <input type="text" id="input-autor-chave" placeholder="Ex: OLIVEIRA-DA-SILVA et al., 2018"></label>
+                <label>Introdução / Descrição do Grupo (Opcional): <textarea id="input-intro-chave" rows="4" placeholder="Escreva um texto introdutório sobre a família, gênero ou grupo taxonômico..."></textarea></label>
+            </div>
+        </div>
+
+        <!-- Conteúdo: Fluxograma de Blocos -->
+        <div id="tab-fluxograma" class="tab-content">
+            <div class="barra-editor">
+                <button id="btn-add-bloco" class="btn-principal">+ Adicionar Bloco</button>
+                <small style="color: #666; display: block; margin-top: 5px;">Clique no cartão para expandir e editar o texto.</small>
+            </div>
+            <div id="editor-passos"></div>
+        </div>
+
+        <div class="acoes-editor" style="margin-top: 20px;">
+          <!-- Botão Salvar sem emoji -->
+          <button id="btn-salvar-chave" class="btn-principal" style="width: 100%;">Salvar Chave</button>
+        </div>
+      </div>
+
+      <!-- Tela 3: Início da identificação -->
+      <div id="tela-inicio" class="tela">
+        <h3 id="titulo-chave-ativa" style="color: #2e7d32; margin-bottom: 5px; text-align: center;"></h3>
+        <p id="autor-chave-ativa" style="font-size: 0.85rem; color: #666; text-align: center; margin-bottom: 15px;"></p>
+        <div id="intro-chave-ativa" class="intro-box"></div>
+        <p>Responda às opções para identificar a planta.</p>
+        <button id="btn-iniciar" class="btn-principal">Iniciar identificação</button>
+      </div>
+
+      <!-- Tela 4: Bloco de Chave (Perguntas) -->
+      <div id="tela-pergunta" class="tela">
+        <div class="progresso"><span id="passo-atual">Passo 1</span></div>
+        <h2 id="texto-pergunta" style="font-size: 1.1rem; font-weight: normal;"></h2>
+        <div id="imagem-pergunta" class="imagem-container"></div>
+        <div id="opcoes" class="opcoes"></div>
+        <button id="btn-voltar" class="btn-secundario">← Voltar</button>
+      </div>
+
+      <!-- Tela 5: Resultado -->
+      <div id="tela-resultado" class="tela">
+        <h2>Resultado</h2>
+        <div id="imagem-resultado" class="imagem-container"></div>
+        <div id="resultado-conteudo"></div>
+        <div id="acoes-resultado" style="display:flex; gap:10px; margin-top:20px;">
+            <button id="btn-continuar-chave" class="btn-principal" style="display:none;">Iniciar próxima chave</button>
+            <button id="btn-reiniciar" class="btn-secundario">Identificar outra planta</button>
+        </div>
+      </div>
+    </main>
+    <footer><p>Chave dicotômica autoral — dados salvos localmente</p></footer>
+  </div>
+    <div id="glossario-tooltip" class="glossario-tooltip"></div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
